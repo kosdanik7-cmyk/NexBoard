@@ -1,0 +1,46 @@
+{
+  "name": "@nexboard/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:worker": "tsx watch src/worker.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "start:worker": "node dist/src/worker.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test src/**/*.test.ts",
+    "test:coverage": "tsx --test --experimental-test-coverage src/**/*.test.ts",
+    "test:coverage:critical": "tsx --test --experimental-test-coverage --test-coverage-include=src/admin/capabilities.ts --test-coverage-include=src/billing/policy.ts --test-coverage-include=src/compat/policies.ts --test-coverage-include=src/middleware/roleRules.ts --test-coverage-include=src/sharing/secrets.ts --test-coverage-include=src/storage/classification.ts --test-coverage-include=src/storage/entitlementRules.ts --test-coverage-include=src/sync/conflicts.ts --test-coverage-lines=90 --test-coverage-branches=65 --test-coverage-functions=80 src/**/*.test.ts",
+    "migrate": "tsx scripts/migrate-base44.ts",
+    "admin:grant": "tsx scripts/grant-admin.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.850.0",
+    "@aws-sdk/s3-request-presigner": "^3.850.0",
+    "@fastify/cookie": "^11.1.2",
+    "@fastify/cors": "^11.0.1",
+    "@fastify/helmet": "^13.0.1",
+    "@fastify/rate-limit": "^10.3.0",
+    "@fastify/swagger": "^9.5.1",
+    "@fastify/swagger-ui": "6.1.1",
+    "@nexboard/contracts": "*",
+    "@supabase/supabase-js": "^2.53.0",
+    "dotenv": "^17.2.1",
+    "fastify": "^5.4.0",
+    "fastify-plugin": "^5.0.1",
+    "fastify-raw-body": "^5.0.0",
+    "jszip": "^3.10.1",
+    "pdf-parse": "1.1.1",
+    "pg": "^8.16.3",
+    "stripe": "^18.4.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "@types/pg": "^8.15.4",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

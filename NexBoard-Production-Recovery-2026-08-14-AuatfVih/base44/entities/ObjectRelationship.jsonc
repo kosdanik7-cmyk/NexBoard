@@ -1,0 +1,71 @@
+{
+  "name": "ObjectRelationship",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Project this relationship belongs to"
+    },
+    "source_object_id": {
+      "type": "string",
+      "description": "Canvas object id of the source"
+    },
+    "target_object_id": {
+      "type": "string",
+      "description": "Canvas object id of the target"
+    },
+    "relationship_type": {
+      "type": "string",
+      "description": "e.g. related, converted_from, belongs_to, supports, supplies_data, depends_on, references"
+    },
+    "automatic": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when created automatically (e.g. by Valentara AI)"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Email of the user who created the relationship"
+    },
+    "metadata": {
+      "type": "string",
+      "description": "Optional JSON metadata"
+    }
+  },
+  "required": [
+    "project_id",
+    "source_object_id",
+    "target_object_id",
+    "relationship_type"
+  ],
+  "rls": {
+    "create": {
+      "data.created_by": "{{user.email}}"
+    },
+    "read": {},
+    "update": {
+      "$or": [
+        {
+          "data.created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

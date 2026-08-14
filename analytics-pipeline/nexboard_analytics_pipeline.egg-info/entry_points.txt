@@ -1,0 +1,2 @@
+[console_scripts]
+nexboard-analytics-export = nexboard_analytics:main

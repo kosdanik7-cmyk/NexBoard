@@ -1,0 +1,95 @@
+{
+  "name": "PdfAnnotation",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Project this annotation belongs to"
+    },
+    "object_id": {
+      "type": "string",
+      "description": "Canvas PDF object id"
+    },
+    "page": {
+      "type": "number",
+      "description": "1-based page number the annotation is anchored to"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "highlight",
+        "comment",
+        "reply",
+        "region",
+        "ai_note"
+      ],
+      "default": "comment",
+      "description": "Annotation type"
+    },
+    "text": {
+      "type": "string",
+      "description": "Comment / note content"
+    },
+    "quote": {
+      "type": "string",
+      "description": "Exact document text the annotation is anchored to (text anchor, not screen coordinates)"
+    },
+    "region": {
+      "type": "string",
+      "description": "JSON {x,y,w,h} normalised 0-1 page coordinates for region anchors"
+    },
+    "color": {
+      "type": "string",
+      "description": "Highlight colour"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "Parent annotation id for threaded replies"
+    },
+    "resolved": {
+      "type": "boolean",
+      "default": false
+    },
+    "important": {
+      "type": "boolean",
+      "default": false
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Email of the assigned collaborator"
+    },
+    "author_email": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "linked_object_id": {
+      "type": "string",
+      "description": "Canvas object created from / linked to this annotation"
+    }
+  },
+  "required": [
+    "project_id",
+    "object_id"
+  ],
+  "rls": {
+    "create": {
+      "data.author_email": "{{user.email}}"
+    },
+    "read": {},
+    "update": {},
+    "delete": {
+      "$or": [
+        {
+          "data.author_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

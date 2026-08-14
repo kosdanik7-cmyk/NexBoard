@@ -1,0 +1,119 @@
+{
+  "name": "Milestone",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "NexBoard project this milestone belongs to"
+    },
+    "name": {
+      "type": "string",
+      "description": "Milestone title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Milestone details"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "todo",
+        "in_progress",
+        "review",
+        "done"
+      ],
+      "default": "todo",
+      "description": "Current status, mirrors ClickUp status group"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "urgent",
+        "high",
+        "normal",
+        "low"
+      ],
+      "default": "normal",
+      "description": "Priority level"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Due date"
+    },
+    "owner_email": {
+      "type": "string",
+      "description": "Email of the user who owns this milestone"
+    },
+    "clickup_task_id": {
+      "type": "string",
+      "description": "Mapped ClickUp task ID for two-way sync"
+    },
+    "clickup_task_url": {
+      "type": "string",
+      "description": "Direct URL to the ClickUp task"
+    },
+    "clickup_list_id": {
+      "type": "string",
+      "description": "ClickUp list the task lives in"
+    },
+    "sync_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this milestone is two-way synced with ClickUp"
+    },
+    "last_synced_at": {
+      "type": "string",
+      "description": "ISO timestamp of the last successful sync"
+    },
+    "clickup_updated_ms": {
+      "type": "number",
+      "description": "ClickUp date_updated (ms) at last pull, used to detect remote changes"
+    }
+  },
+  "required": [
+    "project_id",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "data.owner_email": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

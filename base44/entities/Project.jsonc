@@ -1,0 +1,145 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "canvas_data": {
+      "type": "string",
+      "description": "JSON string or URL of canvas state"
+    },
+    "canvas_revision": {
+      "type": "number",
+      "default": 0,
+      "description": "Monotonically increasing canvas revision used for conflict detection"
+    },
+    "canvas_checksum": {
+      "type": "string",
+      "description": "Checksum of the most recently acknowledged canvas payload"
+    },
+    "canvas_last_operation_id": {
+      "type": "string",
+      "description": "Most recently acknowledged idempotent canvas operation"
+    },
+    "canvas_last_client_id": {
+      "type": "string",
+      "description": "Client that produced the latest canvas revision"
+    },
+    "canvas_last_modified_at": {
+      "type": "string",
+      "description": "ISO timestamp for the latest acknowledged canvas revision"
+    },
+    "canvas_recent_operation_ids": {
+      "type": "string",
+      "description": "Bounded JSON array used to deduplicate recently replayed operations"
+    },
+    "thumbnail_json": {
+      "type": "string",
+      "description": "Simplified object layout for mini preview"
+    },
+    "is_starred": {
+      "type": "boolean",
+      "default": false
+    },
+    "template": {
+      "type": "string"
+    },
+    "collaborators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Plain email addresses of accepted collaborators (roles live in collaborator_roles)"
+    },
+    "collaborator_roles": {
+      "type": "string",
+      "description": "JSON map of collaborator email to role (Viewer/Commenter/Editor/Admin)"
+    },
+    "invited_pending": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Emails with a pending invitation \u2014 grants them read access and the right to add themselves on accept"
+    },
+    "asset_library": {
+      "type": "string",
+      "description": "JSON array of uploaded asset URLs for this project"
+    },
+    "public_share_id": {
+      "type": "string",
+      "description": "Unguessable token for the public view-only link"
+    },
+    "public_share_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the public view-only link is active"
+    },
+    "board_theme": {
+      "type": "string",
+      "description": "Serialized board theme configuration"
+    },
+    "board_watermark": {
+      "type": "string",
+      "description": "Serialized watermark configuration"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "data.owner_email": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "data.collaborators": {
+            "$in": [
+              "{{user.email}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

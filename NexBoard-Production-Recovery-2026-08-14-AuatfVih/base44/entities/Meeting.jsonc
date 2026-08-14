@@ -1,0 +1,108 @@
+{
+  "name": "Meeting",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "Meeting title"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "ending",
+        "ended"
+      ],
+      "default": "active"
+    },
+    "host_email": {
+      "type": "string"
+    },
+    "host_name": {
+      "type": "string"
+    },
+    "host_picture": {
+      "type": "string",
+      "description": "Host profile picture URL"
+    },
+    "host_last_seen": {
+      "type": "number",
+      "description": "Host heartbeat timestamp (ms) \u2014 used to detect disconnected hosts"
+    },
+    "started_at": {
+      "type": "string",
+      "description": "ISO timestamp"
+    },
+    "ended_at": {
+      "type": "string",
+      "description": "ISO timestamp"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Shared meeting notes (autosaved)"
+    },
+    "decisions": {
+      "type": "string",
+      "description": "Decisions recorded during the meeting"
+    },
+    "action_items": {
+      "type": "string",
+      "description": "JSON array of { text, done, assignee }"
+    },
+    "presenter_notes": {
+      "type": "string",
+      "description": "Private notes visible only to the host"
+    },
+    "participants": {
+      "type": "string",
+      "description": "JSON array of { email, name, color, picture, joined_at, left_at, host }"
+    },
+    "chat_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "reactions_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "questions_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "recording_active": {
+      "type": "boolean",
+      "default": false,
+      "description": "True while the host is screen-recording"
+    },
+    "recordings": {
+      "type": "string",
+      "description": "JSON array of { id, url, name, duration, by, created_at }"
+    }
+  },
+  "required": [
+    "project_id",
+    "host_email"
+  ],
+  "rls": {
+    "create": {
+      "data.host_email": "{{user.email}}"
+    },
+    "read": {},
+    "update": {},
+    "delete": {
+      "$or": [
+        {
+          "data.host_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

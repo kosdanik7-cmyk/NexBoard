@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary metadata (per-page values are managed by the central SEO system) -->
+    <title>NexBoard | Intelligent Infinite Canvas for Teams</title>
+    <meta name="description" content="Brainstorm, plan, collaborate, analyse data and present projects on one intelligent infinite canvas with NexBoard." />
+    <meta name="application-name" content="NexBoard" />
+    <meta name="apple-mobile-web-app-title" content="NexBoard" />
+    <meta name="theme-color" content="#1e3a5f" />
+
+    <!-- NexBoard brand icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/nexboard-logo-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/nexboard-logo-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/nexboard-logo-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Default social sharing metadata (overridden per page after hydration) -->
+    <meta property="og:site_name" content="NexBoard" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NexBoard | Intelligent Infinite Canvas for Teams" />
+    <meta property="og:description" content="Brainstorm, plan, collaborate, analyse data and present projects on one intelligent infinite canvas with NexBoard." />
+    <meta property="og:url" content="https://www.nexboard.ca/" />
+    <meta property="og:image" content="https://www.nexboard.ca/nexboard-social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NexBoard — intelligent infinite canvas for teams" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NexBoard | Intelligent Infinite Canvas for Teams" />
+    <meta name="twitter:description" content="Brainstorm, plan, collaborate, analyse data and present projects on one intelligent infinite canvas with NexBoard." />
+    <meta name="twitter:image" content="https://www.nexboard.ca/nexboard-social.png" />
+    <meta name="twitter:image:alt" content="NexBoard — intelligent infinite canvas for teams" />
+    <style>
+      .nexboard-boot{position:fixed;inset:0;z-index:9999;min-height:100dvh;display:grid;place-items:center;background:#080b1c;color:#fff;font-family:Inter,ui-sans-serif,system-ui,sans-serif;text-align:center;padding:24px}
+      .nexboard-boot__logo{width:56px;height:56px;border-radius:14px;box-shadow:0 16px 45px rgba(124,58,237,.35);animation:none;transform:none}
+      .nexboard-boot h1{margin:18px 0 8px;font-size:28px;letter-spacing:-.03em}
+      .nexboard-boot p{max-width:600px;margin:0;color:#cbd5e1;line-height:1.6}
+      .nexboard-boot__status{display:block;margin-top:14px;color:#a78bfa;font-size:13px;font-weight:700}
+      @media (prefers-reduced-motion:reduce){.nexboard-boot__logo{animation:none;transform:none}}
+    </style>
+  </head>
+  <body>
+    <main id="nexboard-boot" class="nexboard-boot">
+      <div>
+        <img class="nexboard-boot__logo" src="/nexboard-logo-192.png" alt="NexBoard" />
+        <h1>NexBoard</h1>
+        <p>NexBoard is an intelligent infinite canvas where teams brainstorm, draw, write documents, build spreadsheets, plan projects, and collaborate in real time.</p>
+        <span class="nexboard-boot__status">Loading your workspace…</span>
+      </div>
+    </main>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

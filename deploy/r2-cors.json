@@ -1,0 +1,9 @@
+[
+  {
+    "AllowedOrigins": ["https://nexboard.ca", "https://staging.nexboard.ca", "http://127.0.0.1:5173"],
+    "AllowedMethods": ["GET", "HEAD", "PUT"],
+    "AllowedHeaders": ["Content-Type", "Content-Length", "ETag"],
+    "ExposeHeaders": ["ETag"],
+    "MaxAgeSeconds": 3600
+  }
+]

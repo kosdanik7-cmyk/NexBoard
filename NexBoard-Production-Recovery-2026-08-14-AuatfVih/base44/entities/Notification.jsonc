@@ -1,0 +1,90 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user this notification is for"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "storage_warning",
+        "storage_critical",
+        "info",
+        "invite",
+        "invite_accepted",
+        "invite_declined",
+        "invite_revoked",
+        "role_changed",
+        "access_removed"
+      ],
+      "default": "info",
+      "description": "Notification category"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short notification title"
+    },
+    "message": {
+      "type": "string",
+      "description": "Notification body text"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "Related project, if any"
+    },
+    "read": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the user has read it"
+    },
+    "dedupe_key": {
+      "type": "string",
+      "description": "Key to avoid sending the same alert repeatedly, e.g. storage-80-2026-06"
+    }
+  },
+  "required": [
+    "user_email",
+    "title"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

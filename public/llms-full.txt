@@ -1,0 +1,21 @@
+# NexBoard product facts
+
+NexBoard is an independent visual workspace. A board can contain drawings, sticky notes, text, documents, spreadsheets, presentations, PDFs, media and code previews. Projects can use workspace or private visibility. External review uses revocable share links with server-generated access codes, expiry and explicit guest permissions.
+
+## Plans and uploads
+
+Free workspaces have 256 MB of storage, a 25 MB maximum general file size, 10 projects, 5 collaborators, 30 days of history and 10 monthly Valentara requests. Pro workspaces have 2.5 GB of storage, a 200 MB maximum general file size, 90 days of history and 50 monthly Valentara requests. Ultra workspaces have 15 GB of storage, a 750 MB maximum general file size, unlimited configured history and 250 monthly Valentara requests. The versioned plan catalogue is the authoritative source.
+
+Normal board, project and asset-library uploads are supported on all plans within quota, file-size, permission and security limits. AI file analysis is a separate paid entitlement: Free users keep and use uploaded files normally but cannot attach them to Valentara AI context.
+
+## Reliability and privacy
+
+The application uses a transactional operation ledger for board changes, real-time broadcasts after commit, IndexedDB for offline operations, version checkpoints, branches and a recycle bin. Private-project access is enforced by the API and PostgreSQL row-level security. Protected share secrets are generated and checked on the server; protected or authenticated routes are excluded from public sitemaps and marked against indexing.
+
+## Primary sources
+
+- https://www.nexboard.ca/product
+- https://www.nexboard.ca/pricing
+- https://www.nexboard.ca/docs
+- https://www.nexboard.ca/security
+- https://www.nexboard.ca/faq

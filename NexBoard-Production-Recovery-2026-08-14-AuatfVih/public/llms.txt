@@ -1,0 +1,19 @@
+# NexBoard
+
+> NexBoard is an independent visual workspace for infinite-canvas planning, documents, spreadsheets, presentations, files, offline editing, guest review and collaboration.
+
+- Product overview: https://www.nexboard.ca/product
+- Features: https://www.nexboard.ca/features
+- Pricing: https://www.nexboard.ca/pricing
+- Documentation: https://www.nexboard.ca/docs
+- File support: https://www.nexboard.ca/file-support
+- Offline work: https://www.nexboard.ca/offline-work
+- Private projects: https://www.nexboard.ca/private-projects
+- Guest review: https://www.nexboard.ca/guest-review
+- Security: https://www.nexboard.ca/security
+- Accessibility: https://www.nexboard.ca/accessibility
+- FAQ: https://www.nexboard.ca/faq
+- Glossary: https://www.nexboard.ca/glossary
+- Changelog: https://www.nexboard.ca/changelog
+
+General file uploads are available on every plan within storage and file-size limits. Attaching stored files to Valentara AI for AI analysis requires an entitled Pro or Ultra workspace. PostgreSQL and the independent NexBoard API are authoritative.

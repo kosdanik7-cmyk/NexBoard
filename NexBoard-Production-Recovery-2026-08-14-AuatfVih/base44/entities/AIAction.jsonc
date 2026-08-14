@@ -1,0 +1,88 @@
+{
+  "name": "AIAction",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Project the AI action belongs to"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "User who requested / approved the action"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short action title"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "User prompt that caused the action"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Concise explanation of the planned changes"
+    },
+    "plan": {
+      "type": "string",
+      "description": "JSON of the planned operations/objects/groups"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "awaiting_approval",
+        "approved",
+        "applying",
+        "complete",
+        "cancelled",
+        "failed",
+        "undone"
+      ],
+      "default": "awaiting_approval",
+      "description": "Lifecycle status of the AI action"
+    },
+    "affected_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of objects affected by the action"
+    },
+    "change_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Types of changes made, e.g. create, update, delete, connect, group"
+    },
+    "undo_data": {
+      "type": "string",
+      "description": "JSON snapshot of previous object states so this specific action can be undone"
+    },
+    "error": {
+      "type": "string",
+      "description": "Error info when the action failed"
+    }
+  },
+  "required": [
+    "project_id",
+    "user_email",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {},
+    "update": {},
+    "delete": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

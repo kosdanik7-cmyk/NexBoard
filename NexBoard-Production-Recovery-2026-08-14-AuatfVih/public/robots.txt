@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+
+# Private, authenticated application routes
+Disallow: /Dashboard
+Disallow: /dashboard
+Disallow: /Canvas
+Disallow: /canvas
+Disallow: /Profile
+Disallow: /profile
+Disallow: /auth
+Disallow: /login
+
+# Tokenised shared-board links (view-only, deliberately not indexed)
+Disallow: /Share
+Disallow: /share
+
+# Checkout / billing result pages
+Disallow: /UpgradeProSuccess
+Disallow: /UpgradeUltraSuccess
+Disallow: /upgrade-success
+
+# Internal admin tooling
+Disallow: /seo-audit
+Disallow: /admin
+Disallow: /api
+
+Sitemap: https://www.nexboard.ca/sitemap.xml

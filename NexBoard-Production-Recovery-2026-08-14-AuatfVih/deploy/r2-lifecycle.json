@@ -1,0 +1,6 @@
+{
+  "rules": [
+    { "id": "abort-incomplete-multipart", "enabled": true, "abortMultipartUploadsTransition": { "condition": { "maxAge": 1 } } },
+    { "id": "expire-soft-deleted", "enabled": true, "expiration": { "condition": { "prefix": "trash/", "maxAge": 30 } } }
+  ]
+}

@@ -1,0 +1,27 @@
+import { backendRequest } from "./httpClient";
+
+export const projectClient = {
+  list: (workspaceId) => backendRequest(`/v1/projects${workspaceId ? `?workspaceId=${encodeURIComponent(workspaceId)}` : ""}`),
+  getProject: (projectId) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}`),
+  createProject: (input) => backendRequest("/v1/projects", { method: "POST", body: JSON.stringify(input) }),
+  updateProject: (projectId, patch) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}`, { method: "PATCH", body: JSON.stringify(patch) }),
+  deleteProject: (projectId) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}`, { method: "DELETE" }),
+  listWorkspaces: () => backendRequest("/v1/workspaces"),
+  createWorkspace: (name) => backendRequest("/v1/workspaces", { method: "POST", body: JSON.stringify({ name }) }),
+  operationsSince: (projectId, revision) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/operations?since=${Number(revision) || 0}`),
+  createSnapshot: (projectId, reason = "manual_save", name, description) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/snapshots`, { method: "POST", body: JSON.stringify({ reason, name, description }) }),
+  listSnapshots: (projectId, cursor) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/snapshots${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`),
+  getSnapshot: (projectId, snapshotId) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/snapshots/${encodeURIComponent(snapshotId)}`),
+  compareSnapshots: (projectId, left, right) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/snapshots/compare?left=${encodeURIComponent(left)}&right=${encodeURIComponent(right)}`),
+  restoreSnapshot: (projectId, snapshotId, mode = "branch", name) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/snapshots/${encodeURIComponent(snapshotId)}/restore`, { method: "POST", body: JSON.stringify({ mode, name }) }),
+  listBranches: (projectId) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/branches`),
+  updateBranch: (projectId, branchId, patch) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/branches/${encodeURIComponent(branchId)}`, { method: "PATCH", body: JSON.stringify(patch) }),
+  recycleBin: (workspaceId) => backendRequest(`/v1/recycle?workspaceId=${encodeURIComponent(workspaceId)}`),
+  restoreProject: (projectId) => backendRequest(`/v1/recycle/projects/${encodeURIComponent(projectId)}/restore`, { method: "POST" }),
+  permanentlyDeleteProject: (projectId, confirmationName) => backendRequest(`/v1/recycle/projects/${encodeURIComponent(projectId)}/permanent`, { method: "DELETE", body: JSON.stringify({ confirmationName }) }),
+  recycledObjects: (projectId) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/recycle/objects`),
+  restoreObject: (projectId, objectId) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/recycle/objects/${encodeURIComponent(objectId)}/restore`, { method: "POST" }),
+  permanentlyDeleteObject: (projectId, objectId) => backendRequest(`/v1/projects/${encodeURIComponent(projectId)}/recycle/objects/${encodeURIComponent(objectId)}/permanent`, { method: "DELETE" }),
+  restoreAsset: (assetId) => backendRequest(`/v1/recycle/assets/${encodeURIComponent(assetId)}/restore`, { method: "POST" }),
+  permanentlyDeleteAsset: (assetId, confirmationName) => backendRequest(`/v1/recycle/assets/${encodeURIComponent(assetId)}/permanent`, { method: "DELETE", body: JSON.stringify({ confirmationName }) }),
+};

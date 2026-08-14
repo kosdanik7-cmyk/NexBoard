@@ -1,0 +1,89 @@
+{
+  "name": "Presence",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "user_color": {
+      "type": "string"
+    },
+    "profile_picture": {
+      "type": "string",
+      "description": "URL of the user's profile picture"
+    },
+    "cursor_x": {
+      "type": "number"
+    },
+    "cursor_y": {
+      "type": "number"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "True when the user is actively focused on the canvas tab"
+    },
+    "last_active": {
+      "type": "number",
+      "description": "Timestamp (ms) of the last heartbeat, used to detect offline users"
+    },
+    "in_meeting": {
+      "type": "boolean",
+      "default": false,
+      "description": "True while this user is joined to the active project meeting"
+    },
+    "hand_raised": {
+      "type": "boolean",
+      "default": false,
+      "description": "True while this user has their hand raised in a meeting"
+    },
+    "presenting": {
+      "type": "boolean",
+      "default": false,
+      "description": "True while this user is in presenter mode"
+    },
+    "view_cx": {
+      "type": "number",
+      "description": "Canvas-space X of the presenter's viewport center"
+    },
+    "view_cy": {
+      "type": "number",
+      "description": "Canvas-space Y of the presenter's viewport center"
+    },
+    "view_zoom": {
+      "type": "number",
+      "description": "Presenter's zoom level, used by followers to mirror the view"
+    }
+  },
+  "required": [
+    "project_id",
+    "user_email"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {},
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

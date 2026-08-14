@@ -1,0 +1,72 @@
+{
+  "name": "PdfReadingState",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "object_id": {
+      "type": "string",
+      "description": "Canvas PDF object id"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "current_page": {
+      "type": "number",
+      "default": 1
+    },
+    "furthest_page": {
+      "type": "number",
+      "default": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unread",
+        "in_progress",
+        "complete"
+      ],
+      "default": "in_progress",
+      "description": "Manually controllable reading status"
+    },
+    "last_opened": {
+      "type": "string",
+      "description": "ISO timestamp of last open"
+    },
+    "reading_now": {
+      "type": "boolean",
+      "default": false,
+      "description": "True while this user has the reader open (used for presence)"
+    }
+  },
+  "required": [
+    "project_id",
+    "object_id",
+    "user_email"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {},
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

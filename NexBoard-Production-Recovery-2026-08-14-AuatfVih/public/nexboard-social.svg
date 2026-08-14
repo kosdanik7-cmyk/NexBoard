@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">NexBoard</title>
+  <desc id="desc">The intelligent infinite canvas for teams.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="48" fill="url(#bg)"/>
+  <g transform="translate(116 175)">
+    <rect width="280" height="280" rx="72" fill="url(#mark)"/>
+    <path d="M75 195V85h35l60 68V85h35v110h-34l-61-69v69z" fill="white"/>
+  </g>
+  <text x="452" y="285" font-family="Inter,Segoe UI,sans-serif" font-size="92" font-weight="750" fill="#111827">NexBoard</text>
+  <text x="456" y="360" font-family="Inter,Segoe UI,sans-serif" font-size="32" fill="#4b5563">The intelligent infinite canvas for teams.</text>
+</svg>

@@ -1,0 +1,168 @@
+// Public use-case pages — real NexBoard audiences. Drives /solutions/:slug.
+
+export const SOLUTIONS = [
+  {
+    slug: "students",
+    name: "Students",
+    seoTitle: "Visual Study Workspace for Students | NexBoard",
+    seoDescription: "Study visually with NexBoard: annotate lecture PDFs, build mind maps, track assignments and get AI summaries — all on one infinite canvas.",
+    h1: "A smarter way to study, on one canvas",
+    problem: "Notes in one app, PDFs in another, flashcards in a third — study material gets scattered and revision becomes chaos. NexBoard puts readings, notes, mind maps and deadlines on one visual board per course.",
+    helps: [
+      { t: "Annotate your readings", d: "Upload lecture PDFs, take page-anchored notes and link them to your summaries." },
+      { t: "AI-assisted revision", d: "Ask Valentara AI to summarise documents or organise your notes into study structures." },
+      { t: "Track every deadline", d: "Use tasks and checklists to keep assignments, labs and exams visible next to the material." },
+    ],
+    workflow: [
+      "Create a workspace per course using the Research Project template.",
+      "Upload readings and slides, and mind-map lectures as you go.",
+      "Link notes to sources and let AI summarise the dense parts.",
+      "Before exams, present frames to yourself or your study group in presenter mode.",
+    ],
+    features: ["pdf-annotation", "valentara-ai", "tasks", "infinite-canvas"],
+  },
+  {
+    slug: "teachers",
+    name: "Teachers",
+    seoTitle: "Interactive Teaching Canvas for Educators | NexBoard",
+    seoDescription: "Teach visually with NexBoard: build interactive lesson boards, present live, share view-only links with students and run engaging class sessions.",
+    h1: "Turn lessons into interactive canvases",
+    problem: "Slides are linear; learning isn't. NexBoard lets educators build spatial lesson boards students can explore, present them live with follow-the-teacher viewing, and share materials with a simple link.",
+    helps: [
+      { t: "Present, don't just show", d: "Presenter mode walks students through frames while their screens follow yours live." },
+      { t: "Share with one link", d: "Publish class materials with view-only links — no student accounts required." },
+      { t: "Engage the room", d: "Polls, timers, Q&A and reactions keep classes interactive in NexBoard meetings." },
+    ],
+    workflow: [
+      "Build a lesson board with frames for each topic.",
+      "Present live in class or in a NexBoard meeting for remote students.",
+      "Share the view-only link so students can review afterwards.",
+      "Reuse the board next term by saving it as a template.",
+    ],
+    features: ["presentations", "public-sharing", "meetings", "templates"],
+  },
+  {
+    slug: "startups",
+    name: "Startups",
+    seoTitle: "Visual Workspace for Startups | NexBoard",
+    seoDescription: "Move fast with NexBoard: brainstorm, plan launches, track metrics with live graphs, and keep your whole startup's context on one canvas.",
+    h1: "One canvas for your whole startup",
+    problem: "Early teams drown in tools before they have traction. NexBoard replaces the whiteboard, the doc tool, the tracker and the deck with one workspace where strategy, execution and data live together.",
+    helps: [
+      { t: "From idea to roadmap", d: "Brainstorm with the team, then let Valentara AI structure ideas into roadmaps and tasks." },
+      { t: "Metrics where you plan", d: "Track KPIs in spreadsheets and visualise them with live graphs beside the plan." },
+      { t: "Pitch from the board", d: "Present your strategy directly from the canvas — no deck rebuild needed." },
+    ],
+    workflow: [
+      "Start from the Product Launch or Business Strategy template.",
+      "Brainstorm together in real time and organise with AI.",
+      "Convert ideas into tasks with owners and deadlines.",
+      "Review metrics weekly with graphs and present progress in meetings.",
+    ],
+    features: ["valentara-ai", "graphs", "tasks", "presentations"],
+  },
+  {
+    slug: "project-managers",
+    name: "Project Managers",
+    seoTitle: "Visual Project Management Canvas | NexBoard",
+    seoDescription: "Plan and run projects visually with NexBoard: Project Plans, task dependencies, status meetings, stakeholder links and optional ClickUp actions.",
+    h1: "See the whole project on one board",
+    problem: "Trackers show lists; stakeholders need the picture. NexBoard gives project managers a spatial view — Project Plans, phases, dependencies and status — with optional ClickUp actions when that provider is configured.",
+    helps: [
+      { t: "Timelines and dependencies", d: "Lay out phases on timelines and connect tasks with dependencies everyone can see." },
+      { t: "Configured ClickUp actions", d: "Create and update supported linked tasks when the deployment's ClickUp OAuth provider is available." },
+      { t: "Status without meetings", d: "Stakeholders follow progress via view-only links; run reviews in canvas meetings when needed." },
+    ],
+    workflow: [
+      "Map the project with Project Plan — phases, milestones, owners and dependencies.",
+      "On configured deployments, connect key task actions to ClickUp for the delivery team.",
+      "Track health with graphs fed by project spreadsheets.",
+      "Run status meetings on the board with shared notes and action items.",
+    ],
+    features: ["tasks", "graphs", "meetings", "real-time-collaboration"],
+  },
+  {
+    slug: "software-teams",
+    name: "Software Teams",
+    seoTitle: "Visual Collaboration for Software Teams | NexBoard",
+    seoDescription: "Plan sprints, sketch architecture, share code snippets and run retros with NexBoard — the visual workspace for engineering teams.",
+    h1: "Where architecture meets the sprint board",
+    problem: "Engineering context lives in too many places — diagrams in one tool, tickets in another, snippets in chat. NexBoard puts system sketches, sprint plans, code blocks and retros on one shared canvas.",
+    helps: [
+      { t: "Architecture on the wall", d: "Sketch systems with shapes and connections; keep the diagram beside the tasks it generates." },
+      { t: "Code in context", d: "Share runnable code blocks and HTML previews right in design discussions." },
+      { t: "Retros that stick", d: "Run retrospectives with the built-in template, then convert outcomes into tracked tasks." },
+    ],
+    workflow: [
+      "Sketch the architecture and break it into tasks with dependencies.",
+      "Use configured ClickUp task actions when the delivery pipeline needs them.",
+      "Review sprint metrics with velocity graphs.",
+      "Close each sprint with a retro board and action items.",
+    ],
+    features: ["code-blocks", "tasks", "graphs", "meetings"],
+  },
+  {
+    slug: "researchers",
+    name: "Researchers",
+    seoTitle: "Visual Research Workspace | NexBoard",
+    seoDescription: "Organise literature, annotate PDFs, connect findings and synthesise conclusions with NexBoard's infinite research canvas and AI summaries.",
+    h1: "Your literature, connected and searchable",
+    problem: "Research insight hides in dozens of PDFs and scattered notes. NexBoard turns your literature review into a connected map — sources, page-anchored annotations, linked findings and AI summaries in one space.",
+    helps: [
+      { t: "Sources on the board", d: "Upload papers as PDFs, read them in place and annotate page by page." },
+      { t: "Traceable connections", d: "Link every finding back to the exact source and page it came from." },
+      { t: "AI synthesis", d: "Summarise documents with Valentara AI and search every annotation from canvas search." },
+    ],
+    workflow: [
+      "Start from the Research Project template.",
+      "Upload papers, annotate them and tag key findings.",
+      "Cluster findings spatially into themes, linking back to sources.",
+      "Draft the synthesis in a canvas document beside the evidence.",
+    ],
+    features: ["pdf-annotation", "valentara-ai", "documents", "infinite-canvas"],
+  },
+  {
+    slug: "content-creators",
+    name: "Content Creators",
+    seoTitle: "Visual Content Planning Workspace | NexBoard",
+    seoDescription: "Plan content visually with NexBoard: idea boards, content calendars, script docs, voice-note feedback and shareable review links.",
+    h1: "Plan every piece of content in one place",
+    problem: "Content pipelines sprawl across notes apps, calendars and chat threads. NexBoard gives creators one board for ideation, calendars, scripts and review — with fast voice feedback and share links.",
+    helps: [
+      { t: "Idea to calendar", d: "Capture ideas as stickies, then schedule them in a content calendar spreadsheet." },
+      { t: "Scripts beside the plan", d: "Draft scripts and briefs in canvas documents linked to their calendar slots." },
+      { t: "Fast review loops", d: "Collect feedback with pinned comments and voice notes, or share view-only links with collaborators." },
+    ],
+    workflow: [
+      "Start from the Content Calendar template.",
+      "Brainstorm ideas and slot the best into the schedule.",
+      "Write scripts in linked documents; track production with tasks.",
+      "Review drafts together with comments and voice notes.",
+    ],
+    features: ["spreadsheets", "documents", "voice-notes", "public-sharing"],
+  },
+  {
+    slug: "remote-teams",
+    name: "Remote Teams",
+    seoTitle: "Remote Team Collaboration Platform | NexBoard",
+    seoDescription: "Keep distributed teams aligned with NexBoard: live co-working, canvas meetings with notes and recordings, async voice feedback and shared context.",
+    h1: "The shared room your remote team is missing",
+    problem: "Remote work loses the wall — the shared space where context accumulates. NexBoard is that wall: a persistent canvas where your team co-works live, meets, records decisions and leaves async feedback.",
+    helps: [
+      { t: "Work together, live", d: "Real-time cursors, editing and follow-view make co-working feel side-by-side." },
+      { t: "Meetings with memory", d: "Canvas meetings capture notes, decisions, action items and recordings on the project itself." },
+      { t: "Async by default", d: "Voice notes, pinned comments and project chat keep timezone-shifted teammates in the loop." },
+    ],
+    workflow: [
+      "Keep one living workspace per initiative.",
+      "Run weekly syncs as canvas meetings with shared notes.",
+      "Leave voice notes and comments for teammates in other timezones.",
+      "Track progress with tasks and graphs everyone can see anytime.",
+    ],
+    features: ["real-time-collaboration", "meetings", "voice-notes", "tasks"],
+  },
+];
+
+export function getSolution(slug) {
+  return SOLUTIONS.find((s) => s.slug === slug);
+}

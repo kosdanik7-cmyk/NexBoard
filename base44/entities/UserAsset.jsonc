@@ -1,0 +1,87 @@
+{
+  "name": "UserAsset",
+  "type": "object",
+  "properties": {
+    "owner_email": {
+      "type": "string",
+      "description": "Email of the user who owns this asset"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Public URL of the uploaded file"
+    },
+    "file_name": {
+      "type": "string",
+      "description": "Original file name"
+    },
+    "file_type": {
+      "type": "string",
+      "description": "MIME type, e.g. image/png or video/mp4"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video",
+        "other"
+      ],
+      "default": "image",
+      "description": "High-level asset category"
+    },
+    "size_bytes": {
+      "type": "number",
+      "default": 0,
+      "description": "Exact size of the uploaded file in bytes"
+    },
+    "content_hash": {
+      "type": "string",
+      "description": "SHA-256 of the uploaded bytes \u2014 used to reuse an existing asset instead of uploading a duplicate"
+    }
+  },
+  "required": [
+    "owner_email",
+    "file_url",
+    "size_bytes"
+  ],
+  "rls": {
+    "create": {
+      "data.owner_email": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "PdfDocText",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "object_id": {
+      "type": "string",
+      "description": "Canvas PDF object id"
+    },
+    "pages": {
+      "type": "string",
+      "description": "JSON array [{page, text}] of extracted (OCR) text per page \u2014 capped per page"
+    },
+    "outline": {
+      "type": "string",
+      "description": "JSON array [{title, page, ai}] document outline"
+    },
+    "meta": {
+      "type": "string",
+      "description": "JSON citation metadata {title, authors, year, publisher, publication, doi, url}"
+    },
+    "page_count": {
+      "type": "number",
+      "default": 0
+    },
+    "ai_generated": {
+      "type": "boolean",
+      "default": true,
+      "description": "True when text/outline were produced by AI extraction (may contain errors)"
+    },
+    "extracted_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "object_id"
+  ],
+  "rls": {
+    "create": {
+      "data.extracted_by": "{{user.email}}"
+    },
+    "read": {},
+    "update": {},
+    "delete": {
+      "$or": [
+        {
+          "data.extracted_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

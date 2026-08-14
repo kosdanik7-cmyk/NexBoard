@@ -1,0 +1,33 @@
+begin;
+select plan(27);
+
+select has_table('public','canvas_objects','canvas_objects exists');
+select has_table('public','project_operations','project_operations exists');
+select has_table('public','assets','assets exists');
+select has_table('public','admin_roles','admin_roles exists');
+select ok((select relrowsecurity from pg_class where oid='public.canvas_objects'::regclass),'canvas objects has RLS');
+select ok((select relrowsecurity from pg_class where oid='public.assets'::regclass),'assets has RLS');
+select ok(not has_table_privilege('authenticated','public.integration_tokens','select'),'integration tokens are not browser-readable');
+select ok(not has_table_privilege('authenticated','public.audit_logs','update'),'audit logs are immutable to browser users');
+select ok(not has_column_privilege('authenticated','public.profiles','status','update'),'account status is server-owned');
+select ok(not has_column_privilege('authenticated','public.profiles','migration_status','update'),'migration state is server-owned');
+select ok(not has_column_privilege('authenticated','public.profiles','email','update'),'profile email is server-owned');
+select ok(has_column_privilege('authenticated','public.profiles','full_name','update'),'users may update their display name');
+select ok(has_column_privilege('authenticated','public.profiles','avatar_asset_id','update'),'users may select a validated avatar');
+select has_trigger('public','profiles','profiles_validate_references','profile asset and workspace references are validated');
+select ok(not has_table_privilege('authenticated','public.stripe_events','select'),'Stripe events are not browser-readable');
+select ok(not has_table_privilege('authenticated','public.jobs','select'),'job payloads are not browser-readable');
+select ok(not has_table_privilege('authenticated','public.app_records','update'),'compatibility records mutate through the API only');
+select ok(not has_table_privilege('anon','public.public_upload_sessions','select'),'public upload capabilities are API-only');
+select has_table('public','office_files','office files exists');
+select has_table('public','office_file_revisions','office revisions exists');
+select has_table('public','office_editor_sessions','office sessions exists');
+select ok((select relrowsecurity from pg_class where oid='public.office_files'::regclass),'office files has RLS');
+select ok(not has_table_privilege('authenticated','public.office_file_revisions','insert'),'office revisions are server-written');
+select ok(not has_table_privilege('authenticated','public.office_editor_sessions','insert'),'office sessions are server-created');
+select ok((select count(*)=4 from plan_entitlements where plan_id in ('free','pro','ultra','enterprise')),'production plan entitlements are migration-backed');
+select ok(not has_function_privilege('anon','public.workspace_role(uuid,uuid)','execute'),'anonymous callers cannot invoke security-definer membership helpers');
+select has_trigger('auth','users','auth_user_provisioned','new identities receive a profile and workspace');
+
+select * from finish();
+rollback;

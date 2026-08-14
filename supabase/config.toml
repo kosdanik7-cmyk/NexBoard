@@ -1,0 +1,51 @@
+project_id = "nexboard-local"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "https://www.nexboard.ca"
+additional_redirect_urls = [
+  "https://www.nexboard.ca/auth/callback",
+  "https://www.nexboard.ca/auth/confirm",
+  "https://www.nexboard.ca/auth/reset-password",
+  "https://nexboard.ca/auth/callback",
+  "https://nexboard.ca/auth/confirm",
+  "https://nexboard.ca/auth/reset-password",
+  "https://nexboard-silk.vercel.app/auth/callback",
+  "https://nexboard-silk.vercel.app/auth/confirm",
+  "https://nexboard-silk.vercel.app/auth/reset-password",
+  "http://127.0.0.1:5173/auth/callback",
+  "http://127.0.0.1:5173/auth/confirm",
+  "http://127.0.0.1:5173/auth/reset-password"
+]
+jwt_expiry = 3600
+enable_signup = true
+enable_anonymous_sign_ins = false
+enable_manual_linking = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true
+
+[auth.email.template.confirmation]
+subject = "{{ .Token }} is your NexBoard verification code"
+content_path = "./supabase/templates/confirmation.html"
+
+[realtime]
+enabled = true

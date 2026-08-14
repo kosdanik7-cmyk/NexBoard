@@ -1,0 +1,88 @@
+{
+  "name": "AIMemory",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Owner of this memory"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "Project this memory belongs to; empty string for cross-project (global) memories"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "project",
+        "global"
+      ],
+      "default": "project",
+      "description": "project = only this project, global = available across all projects"
+    },
+    "content": {
+      "type": "string",
+      "description": "The remembered information"
+    },
+    "category": {
+      "type": "string",
+      "description": "Optional category, e.g. preference, decision, terminology, layout"
+    },
+    "pinned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Pinned memories are shown first and always included in AI context"
+    },
+    "object_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Canvas object ids this memory references"
+    }
+  },
+  "required": [
+    "user_email",
+    "content"
+  ],
+  "rls": {
+    "create": {
+      "data.user_email": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "deploy/onlyoffice.Dockerfile"
+
+[deploy]
+healthcheckPath = "/healthcheck"
+healthcheckTimeout = 180
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+
+# Configure a persistent volume at /var/lib/onlyoffice and set:
+# JWT_ENABLED=true
+# JWT_SECRET=<same value as API OFFICE_JWT_SECRET>
+# JWT_HEADER=Authorization

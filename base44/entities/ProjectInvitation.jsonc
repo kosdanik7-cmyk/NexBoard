@@ -1,0 +1,120 @@
+{
+  "name": "ProjectInvitation",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Project being shared"
+    },
+    "project_name": {
+      "type": "string",
+      "description": "Snapshot of the project name for display"
+    },
+    "owner_email": {
+      "type": "string",
+      "description": "Project owner / inviter email"
+    },
+    "owner_name": {
+      "type": "string",
+      "description": "Inviter display name"
+    },
+    "invited_email": {
+      "type": "string",
+      "description": "Email address that was invited"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "Viewer",
+        "Commenter",
+        "Editor",
+        "Admin"
+      ],
+      "default": "Editor",
+      "description": "Role granted when the invitation is accepted"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted",
+        "declined",
+        "revoked",
+        "expired"
+      ],
+      "default": "pending"
+    },
+    "token": {
+      "type": "string",
+      "description": "Unguessable invitation token"
+    },
+    "message": {
+      "type": "string",
+      "description": "Optional personal message from the inviter"
+    },
+    "accepted_date": {
+      "type": "string",
+      "description": "ISO timestamp when accepted"
+    },
+    "declined_date": {
+      "type": "string",
+      "description": "ISO timestamp when declined"
+    },
+    "revoked_date": {
+      "type": "string",
+      "description": "ISO timestamp when revoked"
+    }
+  },
+  "required": [
+    "project_id",
+    "owner_email",
+    "invited_email"
+  ],
+  "rls": {
+    "create": {
+      "data.owner_email": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "data.invited_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "data.invited_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

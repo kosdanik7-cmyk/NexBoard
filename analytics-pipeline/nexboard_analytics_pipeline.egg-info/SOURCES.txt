@@ -1,0 +1,9 @@
+README.md
+nexboard_analytics.py
+pyproject.toml
+nexboard_analytics_pipeline.egg-info/PKG-INFO
+nexboard_analytics_pipeline.egg-info/SOURCES.txt
+nexboard_analytics_pipeline.egg-info/dependency_links.txt
+nexboard_analytics_pipeline.egg-info/entry_points.txt
+nexboard_analytics_pipeline.egg-info/requires.txt
+nexboard_analytics_pipeline.egg-info/top_level.txt
