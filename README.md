@@ -1,2 +1,0 @@
-# NexBoard
-Visual Collaboration Tool
